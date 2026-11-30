@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat with Your AWS Bill Using Amazon Q CLI · Ebrahim Khiyami</title>
+  <meta name="description" content="Exploring cloud costs with natural language, AWS MCP servers, and Amazon Q.">
+  <link rel="canonical" href="https://ekhiyami.github.io/chat-with-aws/">
+  <meta property="og:title" content="Chat with Your AWS Bill Using Amazon Q CLI">
+  <meta property="og:description" content="Exploring cloud costs with natural language, AWS MCP servers, and Amazon Q.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ekhiyami.github.io/chat-with-aws/">
+  <meta property="og:image" content="https://ekhiyami.github.io/assets/eb-clean.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Ebrahim Khiyami" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/atkinson-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata-400.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    try { const theme = localStorage.getItem("ekhiyami-theme"); if (["light","paper","dark"].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="wordmark" href="/" aria-label="Ebrahim Khiyami home"><span class="highlight">ekhiyami</span><span class="wordmark-dot">.</span></a>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Theme: Light. Switch to paper theme" title="Switch theme" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <a class="search-link" href="/search/" aria-label="Search the site" title="Search (⌘/Ctrl K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      
+      <a href="/">Home</a>
+      
+      <a href="/writing/" aria-current="page">Writing</a>
+      
+      <a href="/projects/">Work</a>
+      
+      <a href="/mentoring/">Mentoring</a>
+      
+      <a href="/about/">About</a>
+      
+    </nav>
+  </header>
+  <main id="main" class="site-main" tabindex="-1">
+    <article>
+  <header class="post-heading">
+    <a class="back-link" href="/writing/">← All writing</a>
+    <p class="eyebrow">Applied AI</p>
+    <h1>Chat with Your AWS Bill Using Amazon Q CLI</h1>
+    <p class="post-meta"><time datetime="2025-05-06T00:00:00.000Z">May 6, 2025</time><span aria-hidden="true">·</span>2 min read</p>
+    <p class="post-deck">Exploring cloud costs with natural language, AWS MCP servers, and Amazon Q.</p>
+  </header>
+  <div class="prose article-body"><p>This blog post was first published on <a href="https://builder.aws.com/content/2mIzefdB2B2g94f3YxoxkVObuTo">AWS Community</a></p>
+<p>In this blog post, I’ll walk you through a simple demo to chat with your AWS bill—break it down, analyze it, and get cost optimization recommendations based on the AWS Well-Architected best practices. This uses the latest <strong>MCP support</strong> recently added to the <strong>Amazon Q CLI</strong>.</p>
+<hr>
+<h2 id="%F0%9F%92%AC-what-can-you-ask%3F" tabindex="-1">💬 What can you ask?</h2>
+<p>With this setup, you can ask Amazon Q natural language questions like:</p>
+<ul>
+<li>What is my storage cost across all regions?</li>
+<li>What is my total spend in the last month?</li>
+<li>Based on my S3 usage, can you recommend ways to reduce costs?</li>
+<li>…and much more.</li>
+</ul>
+<p>Amazon Q will understand your question using one MCP server, then route it to another server that can fetch and calculate the data. In some cases, it may even generate and run scripts on your behalf to get the answer. For example, if you ask for the <strong>total cost of EBS storage across all regions</strong>, it may need to gather and compute data that’s not directly available from the Cost Explorer API.</p>
+<p><a href="https://www.linkedin.com/posts/eb-khiyami_chat-with-your-aws-bill-activity-7325533983788662786-PT-6/">See the original demo post on LinkedIn</a></p>
+<hr>
+<p><strong>The architecture is a standard MCP server architecture</strong>.</p>
+  <img src="/assets/chat-bill.png" alt="chat-bill">
+<hr>
+<h2 id="%F0%9F%A7%B1-the-setup-is-simple" tabindex="-1">🧱 The setup is simple</h2>
+<h3 id="step-1%3A-set-up-amazon-q-cli" tabindex="-1">Step 1: Set up Amazon Q CLI</h3>
+<ul>
+<li>Install the Amazon Q CLI</li>
+<li>Run <code>q login</code></li>
+<li>Run <code>q chat</code></li>
+</ul>
+<h3 id="%E2%9A%99%EF%B8%8F-step-2%3A-configure-mcp-servers" tabindex="-1">⚙️ Step 2: Configure MCP servers</h3>
+<p>To enable cost optimization queries, you need to link Amazon Q with the correct MCP servers. Do this by editing (or creating) the following file:</p>
+<p><code>~/.aws/amazonq/mcp.json</code></p>
+<p>Paste the following configuration:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;awslabs.core-mcp-server&quot;: {
+      &quot;command&quot;: &quot;/Users/ekhiyami/.local/bin/uvx&quot;,
+      &quot;args&quot;: [&quot;awslabs.core-mcp-server@latest&quot;],
+      &quot;env&quot;: {
+        &quot;FASTMCP_LOG_LEVEL&quot;: &quot;ERROR&quot;
+      },
+      &quot;autoApprove&quot;: [&quot;prompt_understanding&quot;],
+      &quot;disabled&quot;: false
+    },
+    &quot;awslabs.cost-analysis-mcp-server&quot;: {
+      &quot;command&quot;: &quot;/Users/ekhiyami/.local/bin/uvx&quot;,
+      &quot;args&quot;: [&quot;awslabs.cost-analysis-mcp-server@latest&quot;],
+      &quot;env&quot;: {
+        &quot;FASTMCP_LOG_LEVEL&quot;: &quot;ERROR&quot;,
+        &quot;AWS_PROFILE&quot;: &quot;default&quot;
+      },
+      &quot;autoApprove&quot;: [&quot;analyze_cdk_project&quot;]
+    }
+  }
+}
+</code></pre>
+<p>Restart your session and start asking questions about your AWS spend. Check the original demo post above for examples.</p>
+<p><a href="https://www.linkedin.com/posts/eb-khiyami_chat-with-your-aws-bill-activity-7325533983788662786-PT-6?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAALV-AEByriO-neqsWiP7QcZkthfNqE6-Oo">LinkedIn Post</a></p>
+  <img src="/assets/chatbill.png" alt="chatbill">
+<h2 id="%F0%9F%94%97-helpful-resources" tabindex="-1">🔗 Helpful Resources</h2>
+<ul>
+<li><a href="https://github.com/aws-samples/amazon-q-mcp-servers">List of all AWS MCP servers</a></li>
+<li><a href="https://docs.aws.amazon.com/q/developer-guide/getting-started-cli.html">Amazon Q Installation Guide</a></li>
+<li><a href="https://github.com/aws-samples/amazon-q-cli">Amazon Q MCP Integration</a></li>
+<li><a href="https://github.com/aws-samples/amazon-q-mcp-cost-analysis">Cost Analysis MCP Server</a></li>
+</ul>
+</div>
+  <aside class="article-end">
+    <p>Thanks for reading.</p>
+    <p>Find more <a href="/writing/">writing</a>, explore my <a href="/projects/">work</a>, or <a href="https://www.linkedin.com/in/ekhiyami/">connect on LinkedIn</a>.</p>
+  </aside>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <p>I’m a Solutions Architect at AWS. I build, write, and share what I learn about AI, cloud architecture, and growing in tech.</p>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/ekhiyami/">LinkedIn</a>
+        <a href="https://github.com/ekhiyami">GitHub</a>
+        <a href="mailto:ekhiyami@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <small>© Ebrahim Khiyami 2026</small>
+    </div>
+    <p class="footer-note">Personal views. Always learning.</p>
+  </footer>
+</body>
+</html>

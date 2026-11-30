@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Ebrahim Khiyami</title>
+  <subtitle>Notes and projects on applied AI, cloud architecture, migration, and building a career in technology.</subtitle>
+  <link href="https://ekhiyami.github.io/feed.xml" rel="self"/>
+  <link href="https://ekhiyami.github.io/"/>
+  <id>https://ekhiyami.github.io/</id>
+  <updated>2026-11-30T00:00:00.000Z</updated>
+  <author><name>Ebrahim Khiyami</name></author>
+  
+  <entry>
+    <title>How Much Autonomy Is Your Application Ready For?</title>
+    <link href="https://ekhiyami.github.io/agent-readiness/"/>
+    <id>https://ekhiyami.github.io/agent-readiness/</id>
+    <updated>2026-11-30T00:00:00.000Z</updated>
+    <summary>Connect the architecture decision with the APIs, permissions, and recovery behavior an agent will depend on.</summary>
+  </entry>
+  
+  <entry>
+    <title>Learning AI-DLC by Building Together</title>
+    <link href="https://ekhiyami.github.io/ai-dlc-workshops/"/>
+    <id>https://ekhiyami.github.io/ai-dlc-workshops/</id>
+    <updated>2026-11-30T00:00:00.000Z</updated>
+    <summary>Bringing AI into the development lifecycle, with lessons from customer workshops and the teams building alongside us.</summary>
+  </entry>
+  
+  <entry>
+    <title>A Practical Path for Moving AI Workloads to AWS</title>
+    <link href="https://ekhiyami.github.io/ai-migration-pathways/"/>
+    <id>https://ekhiyami.github.io/ai-migration-pathways/</id>
+    <updated>2026-11-30T00:00:00.000Z</updated>
+    <summary>Discovery, compatibility, and validation: connecting my migration plugin and workshop into a repeatable approach.</summary>
+  </entry>
+  
+  <entry>
+    <title>An Enterprise Gateway for Coding Agents</title>
+    <link href="https://ekhiyami.github.io/coding-agent-gateway/"/>
+    <id>https://ekhiyami.github.io/coding-agent-gateway/</id>
+    <updated>2026-11-30T00:00:00.000Z</updated>
+    <summary>A shared resource for controlling model access, budgets, and visibility while developers use Codex.</summary>
+  </entry>
+  
+  <entry>
+    <title>Better Model Migrations Start with an Evaluation Set</title>
+    <link href="https://ekhiyami.github.io/model-evaluation-and-prompts/"/>
+    <id>https://ekhiyami.github.io/model-evaluation-and-prompts/</id>
+    <updated>2026-11-30T00:00:00.000Z</updated>
+    <summary>Bring model selection and prompt optimization into one measurable workflow.</summary>
+  </entry>
+  
+  <entry>
+    <title>Making Network Migration Repeatable</title>
+    <link href="https://ekhiyami.github.io/network-migration-automation/"/>
+    <id>https://ekhiyami.github.io/network-migration-automation/</id>
+    <updated>2026-11-30T00:00:00.000Z</updated>
+    <summary>My AWS blog and Python samples for taking network migration from discovery through deployment and connectivity analysis.</summary>
+  </entry>
+  
+  <entry>
+    <title>Featured in Times Square as a Top 1% Mentor</title>
+    <link href="https://ekhiyami.github.io/mentor-nyc/"/>
+    <id>https://ekhiyami.github.io/mentor-nyc/</id>
+    <updated>2025-09-01T00:00:00.000Z</updated>
+    <summary>A milestone in mentoring, and a full-circle moment in New York.</summary>
+  </entry>
+  
+  <entry>
+    <title>Building Optimized Workloads: AWS Experience Day, Dallas</title>
+    <link href="https://ekhiyami.github.io/dallas-voc/"/>
+    <id>https://ekhiyami.github.io/dallas-voc/</id>
+    <updated>2025-07-30T00:00:00.000Z</updated>
+    <summary>Making better trade-off decisions in cloud migration and modernization.</summary>
+  </entry>
+  
+  <entry>
+    <title>Building My Website with Kiro and Amazon Q</title>
+    <link href="https://ekhiyami.github.io/built-with-amazon-q/"/>
+    <id>https://ekhiyami.github.io/built-with-amazon-q/</id>
+    <updated>2025-07-22T00:00:00.000Z</updated>
+    <summary>What I learned rebuilding an earlier version of this site with AI developer tools.</summary>
+  </entry>
+  
+  <entry>
+    <title>Accelerate Well-Architected Reviews with Generative AI</title>
+    <link href="https://ekhiyami.github.io/wa-gen-workshop/"/>
+    <id>https://ekhiyami.github.io/wa-gen-workshop/</id>
+    <updated>2025-07-22T00:00:00.000Z</updated>
+    <summary>A hands-on workshop for turning AI-assisted architecture reviews into practice.</summary>
+  </entry>
+  
+  <entry>
+    <title>Automate the Well-Architected Review with Amazon Q</title>
+    <link href="https://ekhiyami.github.io/automate-wa-review-amazon-q/"/>
+    <id>https://ekhiyami.github.io/automate-wa-review-amazon-q/</id>
+    <updated>2025-06-15T00:00:00.000Z</updated>
+    <summary>Reviewing infrastructure as code and turning findings into actionable guidance.</summary>
+  </entry>
+  
+  <entry>
+    <title>Chat with Your AWS Bill Using Amazon Q CLI</title>
+    <link href="https://ekhiyami.github.io/chat-with-aws/"/>
+    <id>https://ekhiyami.github.io/chat-with-aws/</id>
+    <updated>2025-05-06T00:00:00.000Z</updated>
+    <summary>Exploring cloud costs with natural language, AWS MCP servers, and Amazon Q.</summary>
+  </entry>
+  
+  <entry>
+    <title>AWS Well-Architected for Enterprise</title>
+    <link href="https://ekhiyami.github.io/wa-enterprise/"/>
+    <id>https://ekhiyami.github.io/wa-enterprise/</id>
+    <updated>2025-02-15T00:00:00.000Z</updated>
+    <summary>Creating a digital course to scale best practices across hundreds of applications.</summary>
+  </entry>
+  
+  <entry>
+    <title>Gen-AI Assisted AWS Well-Architected Review</title>
+    <link href="https://ekhiyami.github.io/wa-gen-ai/"/>
+    <id>https://ekhiyami.github.io/wa-gen-ai/</id>
+    <updated>2024-10-23T00:00:00.000Z</updated>
+    <summary>Using generative AI to make architecture reviews faster and more useful.</summary>
+  </entry>
+  
+  <entry>
+    <title>FutureIT Dallas Summit</title>
+    <link href="https://ekhiyami.github.io/idc-dallas/"/>
+    <id>https://ekhiyami.github.io/idc-dallas/</id>
+    <updated>2024-10-15T00:00:00.000Z</updated>
+    <summary>A conversation about proactive cloud management and the obstacles to scaling.</summary>
+  </entry>
+  
+  <entry>
+    <title>My YouTube Summarizer That Went Viral</title>
+    <link href="https://ekhiyami.github.io/video-chat/"/>
+    <id>https://ekhiyami.github.io/video-chat/</id>
+    <updated>2024-06-10T00:00:00.000Z</updated>
+    <summary>Building a conversational video app with the AWS generative AI stack.</summary>
+  </entry>
+  
+  <entry>
+    <title>Disaster Recovery for Azure and GCP on AWS</title>
+    <link href="https://ekhiyami.github.io/dr/"/>
+    <id>https://ekhiyami.github.io/dr/</id>
+    <updated>2024-05-01T00:00:00.000Z</updated>
+    <summary>From a customer problem to an official AWS service capability.</summary>
+  </entry>
+  
+  <entry>
+    <title>20 Blog Posts I Authored for AWS</title>
+    <link href="https://ekhiyami.github.io/blogs/"/>
+    <id>https://ekhiyami.github.io/blogs/</id>
+    <updated>2024-03-15T00:00:00.000Z</updated>
+    <summary>A reading list on migration, Well-Architected practices, and disaster recovery.</summary>
+  </entry>
+  
+  <entry>
+    <title>The AWS Well-Architected Migration Lens</title>
+    <link href="https://ekhiyami.github.io/migration-lens/"/>
+    <id>https://ekhiyami.github.io/migration-lens/</id>
+    <updated>2024-03-01T00:00:00.000Z</updated>
+    <summary>Turning recurring migration questions into a framework, guidance, and tools.</summary>
+  </entry>
+  
+  <entry>
+    <title>AWS Migration Acceleration Program Automation</title>
+    <link href="https://ekhiyami.github.io/map/"/>
+    <id>https://ekhiyami.github.io/map/</id>
+    <updated>2024-02-01T00:00:00.000Z</updated>
+    <summary>Streamlining customer onboarding with the MAP Automator.</summary>
+  </entry>
+  
+  <entry>
+    <title>The Well-Architected Foundations Digital Course</title>
+    <link href="https://ekhiyami.github.io/wa-course/"/>
+    <id>https://ekhiyami.github.io/wa-course/</id>
+    <updated>2023-07-01T00:00:00.000Z</updated>
+    <summary>Building a practical introduction to the six pillars and architecture reviews.</summary>
+  </entry>
+  
+  <entry>
+    <title>Migration Best Practices: An AWS re:Invent Workshop</title>
+    <link href="https://ekhiyami.github.io/migration-workshop/"/>
+    <id>https://ekhiyami.github.io/migration-workshop/</id>
+    <updated>2023-06-01T00:00:00.000Z</updated>
+    <summary>A hands-on workshop that brings migration and Well-Architected practices together.</summary>
+  </entry>
+  
+  <entry>
+    <title>How to Perform a Well-Architected Review</title>
+    <link href="https://ekhiyami.github.io/wa-blogs/"/>
+    <id>https://ekhiyami.github.io/wa-blogs/</id>
+    <updated>2023-05-01T00:00:00.000Z</updated>
+    <summary>A three-part guide to identifying architecture risks and building a remediation plan.</summary>
+  </entry>
+  
+</feed>

@@ -1,55 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="This website is under construction. Please check back soon.">
-  <meta name="theme-color" content="#f7f7f2">
-  <title>Under construction</title>
-  <style>
-    :root { color-scheme: light; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 32px 24px;
-      background: #f7f7f2;
-      color: #22251f;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      text-align: center;
-    }
-    main { width: 100%; max-width: 640px; }
-    .marker {
-      width: 64px;
-      height: 8px;
-      margin: 0 auto 32px;
-      border-radius: 4px;
-      background: repeating-linear-gradient(135deg, #e7b344 0 10px, #22251f 10px 20px);
-    }
-    h1 {
-      margin: 0 0 20px;
-      font-size: clamp(2.5rem, 8vw, 4rem);
-      line-height: 1.1;
-      letter-spacing: -0.045em;
-      font-weight: 650;
-    }
-    p {
-      margin: 0;
-      color: #62665e;
-      font-size: 1.125rem;
-      line-height: 1.7;
-    }
-  </style>
+  <title>Page not found · Ebrahim Khiyami</title>
+  <meta name="description" content="Notes and projects on applied AI, cloud architecture, migration, and building a career in technology.">
+  <link rel="canonical" href="https://ekhiyami.github.io/404.html">
+  <meta property="og:title" content="Page not found">
+  <meta property="og:description" content="Notes and projects on applied AI, cloud architecture, migration, and building a career in technology.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ekhiyami.github.io/404.html">
+  <meta property="og:image" content="https://ekhiyami.github.io/assets/eb-clean.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Ebrahim Khiyami" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/atkinson-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata-400.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    try { const theme = localStorage.getItem("ekhiyami-theme"); if (["light","paper","dark"].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
-  <main>
-    <div class="marker" aria-hidden="true"></div>
-    <h1>Under construction</h1>
-    <p>This website is being updated.<br>Please check back soon.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="wordmark" href="/" aria-label="Ebrahim Khiyami home"><span class="highlight">ekhiyami</span><span class="wordmark-dot">.</span></a>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Theme: Light. Switch to paper theme" title="Switch theme" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <a class="search-link" href="/search/" aria-label="Search the site" title="Search (⌘/Ctrl K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      
+      <a href="/">Home</a>
+      
+      <a href="/writing/">Writing</a>
+      
+      <a href="/projects/">Work</a>
+      
+      <a href="/mentoring/">Mentoring</a>
+      
+      <a href="/about/">About</a>
+      
+    </nav>
+  </header>
+  <main id="main" class="site-main" tabindex="-1">
+    <div class="not-found"><p class="eyebrow">404 · A small detour</p><h1>This page isn’t here.</h1><p>The link may have moved. You can <a href="/search/">search the site</a>, browse my <a href="/writing/">writing</a>, or head <a href="/">home</a>.</p></div>
+
   </main>
+  <footer class="site-footer">
+    <p>I’m a Solutions Architect at AWS. I build, write, and share what I learn about AI, cloud architecture, and growing in tech.</p>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/ekhiyami/">LinkedIn</a>
+        <a href="https://github.com/ekhiyami">GitHub</a>
+        <a href="mailto:ekhiyami@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <small>© Ebrahim Khiyami 2026</small>
+    </div>
+    <p class="footer-note">Personal views. Always learning.</p>
+  </footer>
 </body>
 </html>

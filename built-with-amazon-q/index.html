@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building My Website with Kiro and Amazon Q · Ebrahim Khiyami</title>
+  <meta name="description" content="What I learned rebuilding an earlier version of this site with AI developer tools.">
+  <link rel="canonical" href="https://ekhiyami.github.io/built-with-amazon-q/">
+  <meta property="og:title" content="Building My Website with Kiro and Amazon Q">
+  <meta property="og:description" content="What I learned rebuilding an earlier version of this site with AI developer tools.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ekhiyami.github.io/built-with-amazon-q/">
+  <meta property="og:image" content="https://ekhiyami.github.io/assets/eb-clean.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Ebrahim Khiyami" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/atkinson-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata-400.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    try { const theme = localStorage.getItem("ekhiyami-theme"); if (["light","paper","dark"].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="wordmark" href="/" aria-label="Ebrahim Khiyami home"><span class="highlight">ekhiyami</span><span class="wordmark-dot">.</span></a>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Theme: Light. Switch to paper theme" title="Switch theme" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <a class="search-link" href="/search/" aria-label="Search the site" title="Search (⌘/Ctrl K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      
+      <a href="/">Home</a>
+      
+      <a href="/writing/" aria-current="page">Writing</a>
+      
+      <a href="/projects/">Work</a>
+      
+      <a href="/mentoring/">Mentoring</a>
+      
+      <a href="/about/">About</a>
+      
+    </nav>
+  </header>
+  <main id="main" class="site-main" tabindex="-1">
+    <article>
+  <header class="post-heading">
+    <a class="back-link" href="/writing/">← All writing</a>
+    <p class="eyebrow">Applied AI</p>
+    <h1>Building My Website with Kiro and Amazon Q</h1>
+    <p class="post-meta"><time datetime="2025-07-22T00:00:00.000Z">July 22, 2025</time><span aria-hidden="true">·</span>2 min read</p>
+    <p class="post-deck">What I learned rebuilding an earlier version of this site with AI developer tools.</p>
+  </header>
+  <div class="prose article-body"><blockquote>
+<p><strong>From the archive:</strong> This post describes the version of this website built in 2025. The site has since been redesigned.</p>
+</blockquote>
+<p><img src="/assets/kiro.webp" alt="AWS Kiro"></p>
+<p>I decided to test <a href="https://kiro.dev/">AWS Kiro</a> and Amazon Q Developer to re-build my website, this website. This is to show the capabilities of both tools. I was surprised (and mind blown) at the same time with the ease and simplicity of this process.</p>
+<p>I'm not a web developer, but I was still able to live code the entire process that started with taking a basic Jekyll template and keep adding pages, visual components, and other functions to it until I was satisfied with its design. I then connected Kiro with my GitHub account and asked it to publish it to GitHub Pages.</p>
+<h2 id="tech-stack" tabindex="-1">Tech Stack</h2>
+<ul>
+<li>Jekyll 4.2.0</li>
+<li>GitHub Pages</li>
+<li>Sass</li>
+<li>Amazon Q CLI</li>
+<li>WebP image optimization</li>
+<li>Git for version control</li>
+</ul>
+<h2 id="result" tabindex="-1">Result</h2>
+<p>The whole process of migrating from my old github basic  Jekyll template to this one, with better graphic, optimization, and added more functions (for example, my mentoring service), took a few hours. When I finished building everything in my local environment, I asked Q to deploy to production. I did the whole thing. It had some deployment issues initially due to Ruby compatibilities issues with Github Pages, but eventually, it figured out it.</p>
+<p>The result is what you see here. A nice website running in production. Let me know what you think.</p>
+</div>
+  <aside class="article-end">
+    <p>Thanks for reading.</p>
+    <p>Find more <a href="/writing/">writing</a>, explore my <a href="/projects/">work</a>, or <a href="https://www.linkedin.com/in/ekhiyami/">connect on LinkedIn</a>.</p>
+  </aside>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <p>I’m a Solutions Architect at AWS. I build, write, and share what I learn about AI, cloud architecture, and growing in tech.</p>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/ekhiyami/">LinkedIn</a>
+        <a href="https://github.com/ekhiyami">GitHub</a>
+        <a href="mailto:ekhiyami@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <small>© Ebrahim Khiyami 2026</small>
+    </div>
+    <p class="footer-note">Personal views. Always learning.</p>
+  </footer>
+</body>
+</html>

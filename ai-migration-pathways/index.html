@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Practical Path for Moving AI Workloads to AWS · Ebrahim Khiyami</title>
+  <meta name="description" content="Discovery, compatibility, and validation: connecting my migration plugin and workshop into a repeatable approach.">
+  <link rel="canonical" href="https://ekhiyami.github.io/ai-migration-pathways/">
+  <meta property="og:title" content="A Practical Path for Moving AI Workloads to AWS">
+  <meta property="og:description" content="Discovery, compatibility, and validation: connecting my migration plugin and workshop into a repeatable approach.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ekhiyami.github.io/ai-migration-pathways/">
+  <meta property="og:image" content="https://ekhiyami.github.io/assets/eb-clean.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Ebrahim Khiyami" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/atkinson-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata-400.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    try { const theme = localStorage.getItem("ekhiyami-theme"); if (["light","paper","dark"].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="wordmark" href="/" aria-label="Ebrahim Khiyami home"><span class="highlight">ekhiyami</span><span class="wordmark-dot">.</span></a>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Theme: Light. Switch to paper theme" title="Switch theme" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <a class="search-link" href="/search/" aria-label="Search the site" title="Search (⌘/Ctrl K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      
+      <a href="/">Home</a>
+      
+      <a href="/writing/" aria-current="page">Writing</a>
+      
+      <a href="/projects/">Work</a>
+      
+      <a href="/mentoring/">Mentoring</a>
+      
+      <a href="/about/">About</a>
+      
+    </nav>
+  </header>
+  <main id="main" class="site-main" tabindex="-1">
+    <article>
+  <header class="post-heading">
+    <a class="back-link" href="/writing/">← All writing</a>
+    <p class="eyebrow">Applied AI</p>
+    <h1>A Practical Path for Moving AI Workloads to AWS</h1>
+    <p class="post-meta"><time datetime="2026-11-30T00:00:00.000Z">November 30, 2026</time><span aria-hidden="true">·</span>2 min read</p>
+    <p class="post-deck">Discovery, compatibility, and validation: connecting my migration plugin and workshop into a repeatable approach.</p>
+  </header>
+  <div class="prose article-body"><p>An AI migration starts with understanding what the application depends on. The model is one part of that picture. APIs, tool calls, streaming, structured outputs, and operational requirements all affect the route you choose.</p>
+<p>I’ve been building tools and technical guidance to help teams work through those decisions when moving AI workloads to AWS. Two resources bring that work together.</p>
+<h2 id="choose-a-route-with-evidence" tabindex="-1">Choose a route with evidence</h2>
+<p>I published <strong>OpenAI Migration Pathways</strong>, a Codex plugin for assessing workloads on Azure OpenAI or direct OpenAI and comparing routes to Amazon Bedrock.</p>
+<p>It starts with requirements or an existing repository. It then considers the combination of model, endpoint, API, AWS Region, and routing mode. The result includes a recommended route, rejected alternatives, compatibility gaps, and validation steps.</p>
+<p>That detail matters. A familiar API shape does not tell you whether every feature your application uses is supported. The assessment gives you a plan to test; model quality, access, and performance still need validation.</p>
+<p><a href="https://github.com/openai-on-aws/openai-solutions/tree/main/migrations/openai-migration-pathways">Explore the migration plugin</a>.</p>
+<h2 id="practice-the-whole-journey" tabindex="-1">Practice the whole journey</h2>
+<p>With colleagues at AWS and OpenAI, I also helped make the <strong>Azure OpenAI to Amazon Bedrock Migration Workshop</strong> available to customers and the community.</p>
+<p>The workshop takes a working application through discovery, architecture decisions, validation, and deployment. Agents help with each part, with explicit human approval at consequential stages. The public repository includes the workshop experience and participant materials.</p>
+<p>The useful habit is to keep the baseline close: capture what the source application does, make migration decisions explicit, and compare the target against the same requirements.</p>
+<p><a href="https://catalog.us-east-1.prod.workshops.aws/workshops/b630f1b0-09fb-4ae9-82e4-ba2a7c750ab0/en-US">Open the workshop</a> · <a href="https://github.com/openai-on-aws/openai-solutions/tree/main/migrations/Azure-AWS%20Migration%20Workshop">Browse the workshop repository</a></p>
+<h2 id="assess-before-rewriting" tabindex="-1">Assess before rewriting</h2>
+<p>For another assessment approach, I shared an <a href="https://aws.amazon.com/blogs/migration-and-modernization/migrate-your-ai-workloads-to-amazon-bedrock-with-aws-transform/">AWS Transform walkthrough by Shrey Kapoor and Rashmit Das</a>. It covers discovery, priorities, model mapping, cost estimates, and recommendations.</p>
+<p>These resources serve the same goal: turn a broad migration request into decisions you can review and behavior you can measure. Pair them with a <a href="/model-evaluation-and-prompts/">repeatable evaluation set</a> before choosing the final target.</p>
+<h3 id="original-updates" tabindex="-1">Original updates</h3>
+<p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7517950607865946112/">Migration Pathways plugin</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7499123579566067715/">Migration workshop</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7477788362829897729/">AWS Transform assessment</a></p>
+</div>
+  <aside class="article-end">
+    <p>Thanks for reading.</p>
+    <p>Find more <a href="/writing/">writing</a>, explore my <a href="/projects/">work</a>, or <a href="https://www.linkedin.com/in/ekhiyami/">connect on LinkedIn</a>.</p>
+  </aside>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <p>I’m a Solutions Architect at AWS. I build, write, and share what I learn about AI, cloud architecture, and growing in tech.</p>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/ekhiyami/">LinkedIn</a>
+        <a href="https://github.com/ekhiyami">GitHub</a>
+        <a href="mailto:ekhiyami@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <small>© Ebrahim Khiyami 2026</small>
+    </div>
+    <p class="footer-note">Personal views. Always learning.</p>
+  </footer>
+</body>
+</html>

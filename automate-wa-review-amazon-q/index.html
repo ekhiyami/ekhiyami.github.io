@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automate the Well-Architected Review with Amazon Q · Ebrahim Khiyami</title>
+  <meta name="description" content="Reviewing infrastructure as code and turning findings into actionable guidance.">
+  <link rel="canonical" href="https://ekhiyami.github.io/automate-wa-review-amazon-q/">
+  <meta property="og:title" content="Automate the Well-Architected Review with Amazon Q">
+  <meta property="og:description" content="Reviewing infrastructure as code and turning findings into actionable guidance.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ekhiyami.github.io/automate-wa-review-amazon-q/">
+  <meta property="og:image" content="https://ekhiyami.github.io/assets/eb-clean.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Ebrahim Khiyami" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/atkinson-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata-400.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    try { const theme = localStorage.getItem("ekhiyami-theme"); if (["light","paper","dark"].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="wordmark" href="/" aria-label="Ebrahim Khiyami home"><span class="highlight">ekhiyami</span><span class="wordmark-dot">.</span></a>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Theme: Light. Switch to paper theme" title="Switch theme" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <a class="search-link" href="/search/" aria-label="Search the site" title="Search (⌘/Ctrl K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      
+      <a href="/">Home</a>
+      
+      <a href="/writing/" aria-current="page">Writing</a>
+      
+      <a href="/projects/">Work</a>
+      
+      <a href="/mentoring/">Mentoring</a>
+      
+      <a href="/about/">About</a>
+      
+    </nav>
+  </header>
+  <main id="main" class="site-main" tabindex="-1">
+    <article>
+  <header class="post-heading">
+    <a class="back-link" href="/writing/">← All writing</a>
+    <p class="eyebrow">Applied AI</p>
+    <h1>Automate the Well-Architected Review with Amazon Q</h1>
+    <p class="post-meta"><time datetime="2025-06-15T00:00:00.000Z">June 15, 2025</time><span aria-hidden="true">·</span>3 min read</p>
+    <p class="post-deck">Reviewing infrastructure as code and turning findings into actionable guidance.</p>
+  </header>
+  <div class="prose article-body"><p>This blog post was first published on <a href="https://builder.aws.com/content/2wj8D4HmqEjt6wbIBOMVnWx8EOB/automate-the-well-architected-review-w-amazon-q">AWS Builder Center</a></p>
+<p><strong>Summary</strong>: This is a summary of the original blog post. For complete details, step-by-step instructions, and full implementation guide, please read the <a href="https://builder.aws.com/content/2wj8D4HmqEjt6wbIBOMVnWx8EOB/automate-the-well-architected-review-w-amazon-q">full article on AWS Builder Center</a>.</p>
+<p>Building on my previous work showing how Amazon Q can review draw.io architecture diagrams, this post demonstrates something even more powerful: using Amazon Q to perform a complete Well-Architected Framework Review (WAFR) on Infrastructure as Code templates like CloudFormation or Terraform.</p>
+<p>What makes this approach revolutionary is that Amazon Q doesn't just analyze your architecture—it answers the review questions, identifies risks, and generates a full implementation plan. This transforms a typically 3-4 hour manual process into a 15-minute automated workflow.</p>
+<h2 id="what-amazon-q-accomplishes" tabindex="-1">What Amazon Q Accomplishes</h2>
+<ul>
+<li>Iterates through 300+ AWS best practices across all six Well-Architected pillars</li>
+<li>Answers 70+ review questions based on your IaC templates</li>
+<li>Identifies High and Medium Risk Issues (HRIs and MRIs)</li>
+<li>Generates implementation plans for recommended actions</li>
+</ul>
+<h2 id="the-three-step-process" tabindex="-1">The Three-Step Process</h2>
+<h3 id="step-1%3A-create-a-well-architected-workload" tabindex="-1">Step 1: Create a Well-Architected Workload</h3>
+<p>Set up a workload in the AWS Well-Architected Tool and note its ARN. This becomes the container for your automated review results.</p>
+<h3 id="step-2%3A-deploy-your-application" tabindex="-1">Step 2: Deploy Your Application</h3>
+<p>Deploy your application using CloudFormation or Terraform. Amazon Q will analyze this Infrastructure as Code to understand your architecture patterns and configurations.</p>
+<h3 id="step-3%3A-run-the-automated-review" tabindex="-1">Step 3: Run the Automated Review</h3>
+<p>Use a carefully crafted prompt to instruct Amazon Q to fetch your template, analyze it against Well-Architected best practices, and populate the review with findings—all automatically.</p>
+<h2 id="important-considerations" tabindex="-1">Important Considerations</h2>
+<p>While this automation is powerful, it's designed to complement, not replace, human expertise. Amazon Q focuses on technical best practices that can be validated through code analysis.</p>
+<p>Areas like Operational Excellence—which involve organizational processes, team structures, and cultural practices—still require human insight. The automation gives you a significant head start, but the complete picture needs both technical analysis and human judgment.</p>
+<h2 id="real-impact" tabindex="-1">Real Impact</h2>
+<p>In my testing, this approach reduced a typical Well-Architected review from 3-4 hours to just 15 minutes. Amazon Q successfully identified security configurations, reliability patterns, and performance optimizations directly from the CloudFormation template.</p>
+<p>The tool is conservative by design—it only marks best practices as &quot;in place&quot; when it finds clear evidence in your code. This ensures accuracy while providing a solid foundation for deeper architectural discussions.</p>
+<h2 id="what's-next" tabindex="-1">What's Next</h2>
+<p>This approach opens doors to domain-specific reviews using additional lenses from the AWS Lens Catalog—like Containers, Serverless, or industry-specific frameworks. The automation scales to handle complex, multi-service architectures while maintaining consistency across reviews.</p>
+<p>This represents a fundamental shift in how we approach architecture reviews—from manual, time-intensive processes to automated, consistent, and scalable assessments that free up architects to focus on strategic decisions rather than checklist validation.</p>
+</div>
+  <aside class="article-end">
+    <p>Thanks for reading.</p>
+    <p>Find more <a href="/writing/">writing</a>, explore my <a href="/projects/">work</a>, or <a href="https://www.linkedin.com/in/ekhiyami/">connect on LinkedIn</a>.</p>
+  </aside>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <p>I’m a Solutions Architect at AWS. I build, write, and share what I learn about AI, cloud architecture, and growing in tech.</p>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/ekhiyami/">LinkedIn</a>
+        <a href="https://github.com/ekhiyami">GitHub</a>
+        <a href="mailto:ekhiyami@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <small>© Ebrahim Khiyami 2026</small>
+    </div>
+    <p class="footer-note">Personal views. Always learning.</p>
+  </footer>
+</body>
+</html>

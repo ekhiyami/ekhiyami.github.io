@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The AWS Well-Architected Migration Lens · Ebrahim Khiyami</title>
+  <meta name="description" content="Turning recurring migration questions into a framework, guidance, and tools.">
+  <link rel="canonical" href="https://ekhiyami.github.io/migration-lens/">
+  <meta property="og:title" content="The AWS Well-Architected Migration Lens">
+  <meta property="og:description" content="Turning recurring migration questions into a framework, guidance, and tools.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ekhiyami.github.io/migration-lens/">
+  <meta property="og:image" content="https://ekhiyami.github.io/assets/eb-clean.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Ebrahim Khiyami" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/atkinson-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata-400.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    try { const theme = localStorage.getItem("ekhiyami-theme"); if (["light","paper","dark"].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="wordmark" href="/" aria-label="Ebrahim Khiyami home"><span class="highlight">ekhiyami</span><span class="wordmark-dot">.</span></a>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Theme: Light. Switch to paper theme" title="Switch theme" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <a class="search-link" href="/search/" aria-label="Search the site" title="Search (⌘/Ctrl K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      
+      <a href="/">Home</a>
+      
+      <a href="/writing/" aria-current="page">Writing</a>
+      
+      <a href="/projects/">Work</a>
+      
+      <a href="/mentoring/">Mentoring</a>
+      
+      <a href="/about/">About</a>
+      
+    </nav>
+  </header>
+  <main id="main" class="site-main" tabindex="-1">
+    <article>
+  <header class="post-heading">
+    <a class="back-link" href="/writing/">← All writing</a>
+    <p class="eyebrow">Cloud architecture</p>
+    <h1>The AWS Well-Architected Migration Lens</h1>
+    <p class="post-meta"><time datetime="2024-03-01T00:00:00.000Z">March 1, 2024</time><span aria-hidden="true">·</span>3 min read</p>
+    <p class="post-deck">Turning recurring migration questions into a framework, guidance, and tools.</p>
+  </header>
+  <div class="prose article-body"><p><strong>[Deliverable: Whitepaper, AWS Service, 2 blog posts, AWS Documentation,].</strong></p>
+  <img src="/assets/m-wa.png" alt="wa-migration">
+<p>This is one of the important projects I created, led, and delivered.</p>
+<p>Here is the story of the Migration Lens.</p>
+<p>At AWS, there is something called TFC (Technical Field Community) that consists of experts in different domains. For example, there are Migration TFCs, Networking TFC, AI TFC, etc.</p>
+<p>In 2023, I was part of the leadership team of the Migration and Modernization TFC. As I was digging into some data to find out the most needed or frequently encountered issues by customers, I found that a significant percentage of the requests coming to the TFC were about questions related to implementing specific best practices in migration projects.</p>
+<p>Most of the questions could be categorized under this category:</p>
+<blockquote>
+<p><strong>How do I make sure my migration project follows AWS best practices?</strong></p>
+</blockquote>
+<p>It seemed like an opportunity to fill this gap, especially because there was no comprehensive content available online covering end-to-end migration projects, from securing executive sponsorship to discovery to building the landing zone on AWS, to migrating and then modernizing applications on AWS.</p>
+<p>In Amazon fashion, to start a project, you need to write a two-pager and go through several iterations with leaders and stakeholders to secure sponsorship. In a few weeks, I secured leadership support across multiple teams and was given the OK to build the team to create what we call the Migration Lens.</p>
+<blockquote>
+<p><strong>The Migration Lens is a collection of best practices that extend the original, well-known Well-Architected Framework but specifically addresses best practices across the three phases of migration (assess, mobilize, migrate) and intersects them with the six pillars of the Well-Architected Framework. So, there were 18 areas to address</strong></p>
+</blockquote>
+<img src="/assets/migration-lens0.png" alt="wa-migration">
+<p>I built and led a team of about <a href="https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/contributors.html">30 SMEs</a> across all areas, and we started defining the structure of how the content should look. It took us about 10 months to build it and clear all the review requirements and bar-raising from different experts.</p>
+<h2 id="the-package-i-built-included-the-following%3A" tabindex="-1">The package I built included the following:</h2>
+<h4 id="content" tabindex="-1">Content</h4>
+<ul>
+<li><strong><a href="https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/migration-lens.html">The Migration Lens Whitepaper</a></strong> – The main source of AWS Migration best practices.</li>
+<li><strong><a href="https://aws.amazon.com/blogs/mt/announcing-aws-well-architected-migration-lens/">Blog Post for the Whitepaper Announcement</a></strong></li>
+</ul>
+<h4 id="aws-service" tabindex="-1">AWS Service</h4>
+<ul>
+<li><strong><a href="https://aws.amazon.com/blogs/mt/the-migration-well-architected-review-a-mechanism-to-validate-your-migration-for-aws-best-practices/">Integration with AWS Well-Architected Tool in AWS Console</a></strong></li>
+<li>Migration Lens is part of the **<a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/lens-catalog.html">Lens Catalog</a>.</li>
+<li>Migration Lens is fully integrated in the AWS Migration Hub.</li>
+<li><strong>JSON File</strong> – Contains all the content for customers who like to customize it for their standards (available on demand).</li>
+</ul>
+<h4 id="training-and-enablement" tabindex="-1">Training and Enablement</h4>
+<ul>
+<li><strong>Internal Only</strong> – A wiki with all the training material to train AWS migration specialists on how to deliver the migration review to their customers.</li>
+</ul>
+<h4 id="reporting" tabindex="-1">Reporting</h4>
+<ul>
+<li><strong>Internal Only</strong> – To measure the risk remediation.</li>
+</ul>
+<hr>
+<h4 id="so-what%3F" tabindex="-1">SO WHAT?</h4>
+<ul>
+<li>The whitepaper has been reviewed about 30k times as per the date of this blog</li>
+<li>has been used to improve the migration of a number of strategic customers that I can’t disclose here.</li>
+<li>and is being referenced by many of my colleagues and AWS partners to improve customers' migrations to AWS.</li>
+</ul>
+<blockquote>
+<p>Check my LinkedIn <strong><a href="https://www.linkedin.com/feed/update/urn:li:activity:7155987327771701249/">Post</a></strong> for more context</p>
+</blockquote>
+<h3 id="what-people-say-about-it" tabindex="-1">What People Say About It</h3>
+<p><strong>Jeff Kratz (VP WW Publci Sector, AWS)</strong></p>
+  <img src="/assets/migration-lens1.png" alt="migrationlens">
+<p><strong>Donilo Poccia (Chief Evangelist, AWS)</strong></p>
+  <img src="/assets/migration-lens2.png" alt="migration lens">
+<p><strong>Community and Partners</strong></p>
+<ul>
+<li>https://www.infoq.com/news/2024/01/well-architected-migration-lens/</li>
+<li>https://expertcloudconsulting.com/blog/aws-well-architected-migration-lens</li>
+<li>https://aragoncloud.bbtvnewmedia.com/announcing-the-aws-well-architected-migration-lens-93553be9a615</li>
+</ul>
+</div>
+  <aside class="article-end">
+    <p>Thanks for reading.</p>
+    <p>Find more <a href="/writing/">writing</a>, explore my <a href="/projects/">work</a>, or <a href="https://www.linkedin.com/in/ekhiyami/">connect on LinkedIn</a>.</p>
+  </aside>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <p>I’m a Solutions Architect at AWS. I build, write, and share what I learn about AI, cloud architecture, and growing in tech.</p>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/ekhiyami/">LinkedIn</a>
+        <a href="https://github.com/ekhiyami">GitHub</a>
+        <a href="mailto:ekhiyami@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <small>© Ebrahim Khiyami 2026</small>
+    </div>
+    <p class="footer-note">Personal views. Always learning.</p>
+  </footer>
+</body>
+</html>

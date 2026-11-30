@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Better Model Migrations Start with an Evaluation Set · Ebrahim Khiyami</title>
+  <meta name="description" content="Bring model selection and prompt optimization into one measurable workflow.">
+  <link rel="canonical" href="https://ekhiyami.github.io/model-evaluation-and-prompts/">
+  <meta property="og:title" content="Better Model Migrations Start with an Evaluation Set">
+  <meta property="og:description" content="Bring model selection and prompt optimization into one measurable workflow.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ekhiyami.github.io/model-evaluation-and-prompts/">
+  <meta property="og:image" content="https://ekhiyami.github.io/assets/eb-clean.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Ebrahim Khiyami" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/atkinson-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata-400.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    try { const theme = localStorage.getItem("ekhiyami-theme"); if (["light","paper","dark"].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="wordmark" href="/" aria-label="Ebrahim Khiyami home"><span class="highlight">ekhiyami</span><span class="wordmark-dot">.</span></a>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Theme: Light. Switch to paper theme" title="Switch theme" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <a class="search-link" href="/search/" aria-label="Search the site" title="Search (⌘/Ctrl K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      
+      <a href="/">Home</a>
+      
+      <a href="/writing/" aria-current="page">Writing</a>
+      
+      <a href="/projects/">Work</a>
+      
+      <a href="/mentoring/">Mentoring</a>
+      
+      <a href="/about/">About</a>
+      
+    </nav>
+  </header>
+  <main id="main" class="site-main" tabindex="-1">
+    <article>
+  <header class="post-heading">
+    <a class="back-link" href="/writing/">← All writing</a>
+    <p class="eyebrow">Applied AI</p>
+    <h1>Better Model Migrations Start with an Evaluation Set</h1>
+    <p class="post-meta"><time datetime="2026-11-30T00:00:00.000Z">November 30, 2026</time><span aria-hidden="true">·</span>2 min read</p>
+    <p class="post-deck">Bring model selection and prompt optimization into one measurable workflow.</p>
+  </header>
+  <div class="prose article-body"><p>When you change models, how do you know the application still works well?</p>
+<p>I’ve written about this from a few angles: choosing a target model, establishing a baseline, and using prompt optimization during migration. They belong in the same workflow.</p>
+<p>Start with representative inputs and the answers or behavior you expect. Include difficult cases, tool use, and output formats that matter to the application. Record quality, latency, and cost on the current system before comparing alternatives.</p>
+<p>Then choose how to score the results. Exact checks help with structured outputs and business rules. A model judge can help assess open-ended answers against a rubric, but its judgments need calibration against human review. Embedding similarity can be one signal; similar wording alone does not establish correctness.</p>
+<h2 id="improve-the-prompt%2C-then-test-again" tabindex="-1">Improve the prompt, then test again</h2>
+<p>Amazon Bedrock’s advanced prompt optimization works with a prompt template, an evaluation dataset, and a scoring method. It can help improve a prompt for the current model or explore a migration to another model.</p>
+<p>I tried this feature and shared an <a href="https://github.com/Krxtopher/bedrock-advpo-agent-skill">agent skill by Kristopher Schultz</a> that brings the workflow into compatible coding assistants. The skill helps prepare data, configure scoring, run optimization jobs, and retrieve results.</p>
+<p>Keep separate examples for the final check so you can see whether an improvement holds beyond the data used to tune the prompt. Repeat that check when the model, prompt, or application changes.</p>
+<p>The outcome to look for is an application that meets its requirements at an acceptable cost and latency.</p>
+<h3 id="resources-and-earlier-notes" tabindex="-1">Resources and earlier notes</h3>
+<ul>
+<li><a href="https://aws.amazon.com/blogs/aws/amazon-bedrock-introduces-new-advanced-prompt-optimization-and-migration-tool/">AWS introduction to advanced prompt optimization</a></li>
+<li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7460704193201197056/">My model-migration evaluation notes</a></li>
+<li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7461095451212091392/">Prompt optimizer announcement</a> and <a href="https://www.linkedin.com/feed/update/urn:li:activity:7466182925026234368/">hands-on follow-up with the skill</a></li>
+</ul>
+</div>
+  <aside class="article-end">
+    <p>Thanks for reading.</p>
+    <p>Find more <a href="/writing/">writing</a>, explore my <a href="/projects/">work</a>, or <a href="https://www.linkedin.com/in/ekhiyami/">connect on LinkedIn</a>.</p>
+  </aside>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <p>I’m a Solutions Architect at AWS. I build, write, and share what I learn about AI, cloud architecture, and growing in tech.</p>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/ekhiyami/">LinkedIn</a>
+        <a href="https://github.com/ekhiyami">GitHub</a>
+        <a href="mailto:ekhiyami@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <small>© Ebrahim Khiyami 2026</small>
+    </div>
+    <p class="footer-note">Personal views. Always learning.</p>
+  </footer>
+</body>
+</html>
