@@ -58,7 +58,7 @@
     <a class="back-link" href="/writing/">← All writing</a>
     <p class="eyebrow">Applied AI</p>
     <h1>I tested Amazon’s new Ergo in Kiro against Claude Code and Codex. Here’s what I found.</h1>
-    <p class="post-meta"><time datetime="2026-12-03T00:00:00.000Z">December 3, 2026</time><span aria-hidden="true">·</span>6 min read</p>
+    <p class="post-meta"><time datetime="2026-12-03T00:00:00.000Z">December 3, 2026</time><span aria-hidden="true">·</span>7 min read</p>
     <p class="post-deck">What 27 coding runs showed about cost, speed, and test coverage across Kiro, Claude Code, and Codex.</p>
   </header>
   <div class="prose article-body"><p>Customers sometimes ask me which coding harness to use. For a team adopting AI for coding, three questions matter: does the code work, how long does the task take, and what does it cost?</p>
@@ -68,50 +68,65 @@
 <li><strong><a href="https://code.claude.com/docs/en/overview">Claude Code</a> + Claude Opus 5.5</strong></li>
 <li><strong><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a> + GPT‑6.2 Sol</strong></li>
 </ul>
-<p>Three tasks, repeated three times per setup, gave me <strong>27 scored runs</strong>.</p>
+<p>Each assistant built three programs: a log analyzer, a Todo API, and a tenant/RBAC API. I repeated each task three times in a fresh workspace. That gave me <strong>nine trials per assistant, or 27 trials in total</strong>.</p>
 <h2 id="1.-the-results" tabindex="-1">1. The results</h2>
 <p>All 27 runs met the original task pass thresholds. Codex and Kiro passed every test. Claude passed all tests in eight trials and 29 of 30 in one tenant API trial.</p>
+<p><strong>Cost and time below cover the same nine trials for each setup.</strong> One trial is one attempt to build one program from the task prompt.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Setup</th>
-<th style="text-align:right">Estimated cost for 9 runs</th>
-<th style="text-align:right">Median time per run</th>
+<th style="text-align:right">Trials</th>
+<th style="text-align:right">Estimated cost</th>
+<th style="text-align:right">Total coding time</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Kiro + Ergo 1.0 preview</td>
-<td style="text-align:right"><strong>$1.22</strong></td>
-<td style="text-align:right">93.9 sec</td>
+<td>Codex + GPT‑6.2 Sol</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">$1.51</td>
+<td style="text-align:right"><strong>13 min 46 sec</strong></td>
 </tr>
 <tr>
-<td>Codex + GPT‑6.2 Sol</td>
-<td style="text-align:right">$1.51</td>
-<td style="text-align:right"><strong>45.9 sec</strong></td>
+<td>Kiro + Ergo 1.0 preview</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right"><strong>$1.22</strong></td>
+<td style="text-align:right">15 min 22 sec</td>
 </tr>
 <tr>
 <td>Claude Code + Opus 5.5</td>
+<td style="text-align:right">9</td>
 <td style="text-align:right">$3.79</td>
-<td style="text-align:right">53.3 sec</td>
+<td style="text-align:right">18 min 18 sec</td>
 </tr>
 </tbody>
 </table></div>
-<p><em>Time includes startup and grading. Cost assumptions are explained below.</em></p>
-<p><a href="/assets/coding-benchmark/benchmark-results.png" title="Open full-size illustration"><img src="/assets/coding-benchmark/benchmark-results.png" alt="Results chart showing estimated cost for nine runs and median time by task. Kiro with Ergo costs least and is fastest on the tenant API, while Codex has the lowest overall median time."></a></p>
-<p>Kiro with Ergo had the lowest estimated cost. It was slower on the two smaller tasks, but fastest on the larger tenant API task. Codex had the lowest overall median time.</p>
-<p>→ <strong><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/log-analyzer-cli">Log analyzer</a>:</strong> Claude was fastest, at a median 27.1 seconds.</p>
-<p>→ <strong><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/rest-api">Todo API</a>:</strong> Codex was fastest, at 45.9 seconds.</p>
-<p>→ <strong><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/multitenant-rbac-api">Tenant API</a>:</strong> Kiro was fastest, at 191.5 seconds.</p>
+<p><strong>What the timer measures:</strong> it starts when the benchmark launches the assistant with the task prompt and stops when the assistant finishes and exits. This includes startup, writing code, tool calls, and any tests the assistant runs itself. Workspace preparation, the benchmark’s separate grading, installation, pilots, and report preparation are excluded.</p>
+<p>The $1.51 for Codex is the estimated model usage cost of those nine trials, which took 13 minutes 46 seconds altogether. It is not a per-minute charge. Completion means the assistant delivered its implementation; the verification tests assess whether it meets the requirements.</p>
+<p><a href="/assets/coding-benchmark/benchmark-results.png" title="Open full-size illustration"><img src="/assets/coding-benchmark/benchmark-results.png" alt="Two charts comparing estimated cost and total assistant completion time for the same nine trials per setup. Kiro with Ergo costs least at $1.22. Codex takes the least total time at 13 minutes 46 seconds, followed by Kiro at 15 minutes 22 seconds and Claude Code at 18 minutes 18 seconds."></a></p>
+<p>Kiro with Ergo cost about <strong>19% less than Codex</strong> and <strong>68% less than Claude Code</strong>. Codex took about <strong>10% less total coding time than Kiro</strong> and <strong>25% less than Claude Code</strong>.</p>
+<p>The fastest setup changed with the task. Using the median of the three attempts for each task:</p>
+<p>→ <strong><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/log-analyzer-cli">Log analyzer</a>:</strong> Claude was fastest, at 21.3 seconds.</p>
+<p>→ <strong><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/rest-api">Todo API</a>:</strong> Codex was fastest, at 37.8 seconds.</p>
+<p>→ <strong><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/multitenant-rbac-api">Tenant API</a>:</strong> Kiro was fastest, at 182.8 seconds.</p>
+<p>The 27 assistant runs added up to <strong>47 minutes 26 seconds</strong>. The full benchmark took about <strong>51 minutes</strong>, including workspace preparation, grading, and other runner overhead.</p>
 <p>The comparison reported <strong>$6.52</strong>, or <strong>$6.80 including setup and pilots</strong>, within the $50 budget.</p>
 <p>Cost needs context. Codex usage was priced at the configured <a href="https://aws.amazon.com/bedrock/pricing/">Bedrock token rates</a>, including caching. Claude supplied its reported dollar cost. <a href="https://kiro.dev/pricing/">Kiro credits</a> were valued at <strong>$0.04 each</strong>.</p>
 <p>These are usage estimates, not invoices. Subscription credits can change Kiro’s incremental cost. The Codex figures apply to this Bedrock route.</p>
-<p>For timing, I used wall-clock duration consistently. The stock report mixes some CLI-reported times with wall time.</p>
+<p>For timing, I used the elapsed CLI call duration recorded in the benchmark log consistently across all three assistants. The log records tenths of a second; totals above are rounded to whole seconds. The stock report mixes some CLI-reported times with full trial time.</p>
 <h2 id="2.-how-the-evaluation-works" tabindex="-1">2. How the evaluation works</h2>
 <p>The coding harness is the software around the model. Codex, Claude Code, and Kiro manage context, edit files, and run tools.</p>
 <p><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d">agent-cost-bench</a> is the evaluation harness. It prepares a workspace, invokes a coding CLI, tests the generated code, and records scores, usage, and time. It includes sample tasks and supports using your own repository and tests.</p>
 <p>I used its <code>cli-compare</code> mode to give each setup the same prompts and verification tests.</p>
-<p><a href="/assets/coding-benchmark/evaluation-flow.png" title="Open full-size illustration"><img src="/assets/coding-benchmark/evaluation-flow.png" alt="Illustration of the evaluation flow: an original task enters a fresh workspace for Codex, Claude Code, or Kiro; generated code is graded by the repository’s tests, while usage and elapsed time are recorded."></a></p>
+<p>Each trial follows four steps:</p>
+<ol>
+<li>Prepare a fresh workspace and the original task prompt.</li>
+<li>Launch the assistant with that prompt and start the timer.</li>
+<li>Let it write files and use tools. Stop the timer when it finishes and exits.</li>
+<li>Run the prepared verification tests, then save the code, scores, usage, and timing.</li>
+</ol>
+<p><a href="/assets/coding-benchmark/evaluation-flow.png" title="Open full-size illustration"><img src="/assets/coding-benchmark/evaluation-flow.png" alt="Evaluation flow showing the same prompt sent to Codex, Claude Code, or Kiro in a fresh workspace. The timer covers the assistant building the program. The benchmark then runs separate verification tests and records the results, cost, and coding time."></a></p>
 <p><em>Runs executed one at a time, with a fresh workspace for each trial.</em></p>
 <p>Both the assistant and model changed, so this compares <strong>complete setups</strong>. It does not isolate the effect of either component.</p>
 <h2 id="3.-the-test-environment" tabindex="-1">3. The test environment</h2>
