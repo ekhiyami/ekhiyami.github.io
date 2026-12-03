@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I tested Amazon’s new Ergo in Kiro against Claude Code and Codex. Here’s what I found. · Ebrahim Khiyami</title>
+  <meta name="description" content="What 27 coding runs showed about cost, speed, and test coverage across Kiro, Claude Code, and Codex.">
+  <link rel="canonical" href="https://ekhiyami.github.io/ergo-kiro-claude-code-codex/">
+  <meta property="og:title" content="I tested Amazon’s new Ergo in Kiro against Claude Code and Codex. Here’s what I found.">
+  <meta property="og:description" content="What 27 coding runs showed about cost, speed, and test coverage across Kiro, Claude Code, and Codex.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ekhiyami.github.io/ergo-kiro-claude-code-codex/">
+  <meta property="og:image" content="https://ekhiyami.github.io/assets/eb-clean.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Ebrahim Khiyami" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/atkinson-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/literata-400.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    try { const theme = localStorage.getItem("ekhiyami-theme"); if (["light","paper","dark"].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="wordmark" href="/" aria-label="Ebrahim Khiyami home"><span class="highlight">ekhiyami</span><span class="wordmark-dot">.</span></a>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Theme: Light. Switch to paper theme" title="Switch theme" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <a class="search-link" href="/search/" aria-label="Search the site" title="Search (⌘/Ctrl K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      
+      <a href="/">Home</a>
+      
+      <a href="/writing/" aria-current="page">Writing</a>
+      
+      <a href="/projects/">Work</a>
+      
+      <a href="/mentoring/">Mentoring</a>
+      
+      <a href="/about/">About</a>
+      
+    </nav>
+  </header>
+  <main id="main" class="site-main" tabindex="-1">
+    <article>
+  <header class="post-heading">
+    <a class="back-link" href="/writing/">← All writing</a>
+    <p class="eyebrow">Applied AI</p>
+    <h1>I tested Amazon’s new Ergo in Kiro against Claude Code and Codex. Here’s what I found.</h1>
+    <p class="post-meta"><time datetime="2026-12-03T00:00:00.000Z">December 3, 2026</time><span aria-hidden="true">·</span>6 min read</p>
+    <p class="post-deck">What 27 coding runs showed about cost, speed, and test coverage across Kiro, Claude Code, and Codex.</p>
+  </header>
+  <div class="prose article-body"><p>Customers sometimes ask me which coding harness to use. For a team adopting AI for coding, three questions matter: does the code work, how long does the task take, and what does it cost?</p>
+<p>I used the AWS sample repository <a href="https://github.com/aws-samples/sample-agent-cost-bench">sample-agent-cost-bench</a> to test three harness-and-model pairings:</p>
+<ul>
+<li><strong><a href="https://kiro.dev/docs/cli/">Kiro CLI</a> + <a href="https://kiro.dev/docs/models/available-models/#amazon-ergo">Amazon Ergo 1.0 preview</a></strong></li>
+<li><strong><a href="https://code.claude.com/docs/en/overview">Claude Code</a> + Claude Opus 5.5</strong></li>
+<li><strong><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a> + GPT‑6.2 Sol</strong></li>
+</ul>
+<p>Three tasks, repeated three times per setup, gave me <strong>27 scored runs</strong>.</p>
+<h2 id="1.-the-results" tabindex="-1">1. The results</h2>
+<p>All 27 runs met the original task pass thresholds. Codex and Kiro passed every test. Claude passed all tests in eight trials and 29 of 30 in one tenant API trial.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th style="text-align:right">Estimated cost for 9 runs</th>
+<th style="text-align:right">Median time per run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiro + Ergo 1.0 preview</td>
+<td style="text-align:right"><strong>$1.22</strong></td>
+<td style="text-align:right">93.9 sec</td>
+</tr>
+<tr>
+<td>Codex + GPT‑6.2 Sol</td>
+<td style="text-align:right">$1.51</td>
+<td style="text-align:right"><strong>45.9 sec</strong></td>
+</tr>
+<tr>
+<td>Claude Code + Opus 5.5</td>
+<td style="text-align:right">$3.79</td>
+<td style="text-align:right">53.3 sec</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Time includes startup and grading. Cost assumptions are explained below.</em></p>
+<p><a href="/assets/coding-benchmark/benchmark-results.png" title="Open full-size illustration"><img src="/assets/coding-benchmark/benchmark-results.png" alt="Results chart showing estimated cost for nine runs and median time by task. Kiro with Ergo costs least and is fastest on the tenant API, while Codex has the lowest overall median time."></a></p>
+<p>Kiro with Ergo had the lowest estimated cost. It was slower on the two smaller tasks, but fastest on the larger tenant API task. Codex had the lowest overall median time.</p>
+<p>→ <strong><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/log-analyzer-cli">Log analyzer</a>:</strong> Claude was fastest, at a median 27.1 seconds.</p>
+<p>→ <strong><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/rest-api">Todo API</a>:</strong> Codex was fastest, at 45.9 seconds.</p>
+<p>→ <strong><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/multitenant-rbac-api">Tenant API</a>:</strong> Kiro was fastest, at 191.5 seconds.</p>
+<p>The comparison reported <strong>$6.52</strong>, or <strong>$6.80 including setup and pilots</strong>, within the $50 budget.</p>
+<p>Cost needs context. Codex usage was priced at the configured <a href="https://aws.amazon.com/bedrock/pricing/">Bedrock token rates</a>, including caching. Claude supplied its reported dollar cost. <a href="https://kiro.dev/pricing/">Kiro credits</a> were valued at <strong>$0.04 each</strong>.</p>
+<p>These are usage estimates, not invoices. Subscription credits can change Kiro’s incremental cost. The Codex figures apply to this Bedrock route.</p>
+<p>For timing, I used wall-clock duration consistently. The stock report mixes some CLI-reported times with wall time.</p>
+<h2 id="2.-how-the-evaluation-works" tabindex="-1">2. How the evaluation works</h2>
+<p>The coding harness is the software around the model. Codex, Claude Code, and Kiro manage context, edit files, and run tools.</p>
+<p><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d">agent-cost-bench</a> is the evaluation harness. It prepares a workspace, invokes a coding CLI, tests the generated code, and records scores, usage, and time. It includes sample tasks and supports using your own repository and tests.</p>
+<p>I used its <code>cli-compare</code> mode to give each setup the same prompts and verification tests.</p>
+<p><a href="/assets/coding-benchmark/evaluation-flow.png" title="Open full-size illustration"><img src="/assets/coding-benchmark/evaluation-flow.png" alt="Illustration of the evaluation flow: an original task enters a fresh workspace for Codex, Claude Code, or Kiro; generated code is graded by the repository’s tests, while usage and elapsed time are recorded."></a></p>
+<p><em>Runs executed one at a time, with a fresh workspace for each trial.</em></p>
+<p>Both the assistant and model changed, so this compares <strong>complete setups</strong>. It does not isolate the effect of either component.</p>
+<h2 id="3.-the-test-environment" tabindex="-1">3. The test environment</h2>
+<p>I ran the benchmark locally on December 3, 2026, using these services for inference:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Coding assistant</th>
+<th>Model</th>
+<th>Connection</th>
+<th>CLI version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td>GPT‑6.2 Sol</td>
+<td><a href="https://aws.amazon.com/bedrock/">Amazon Bedrock Runtime</a></td>
+<td>0.173.0</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>Claude Opus 5.5</td>
+<td><a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a></td>
+<td>2.1.335</td>
+</tr>
+<tr>
+<td>Kiro</td>
+<td>Amazon Ergo 1.0 preview</td>
+<td>Kiro service</td>
+<td>2.37.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ergo was the newest addition to this experiment. <a href="https://kiro.dev/docs/models/available-models/#amazon-ergo">Kiro lists it</a> as Amazon’s open weight model for coding and agentic workflows, launched December 1 with experimental support and a 1M context window. This run used the preview available to my account; the small tasks do not test long-context performance.</p>
+<p>I pinned the repository to the commit below and left its source, prompts, tests, and pass thresholds unchanged.</p>
+<h2 id="4.-install-and-configure" tabindex="-1">4. Install and configure</h2>
+<p>You need <a href="https://git-scm.com/">Git</a>, <a href="https://www.python.org/downloads/">Python 3.10+</a>, and each coding CLI installed and authenticated. I used Python 3.12. These tasks did not require Docker.</p>
+<pre><code class="language-bash">git clone https://github.com/aws-samples/sample-agent-cost-bench.git
+cd sample-agent-cost-bench
+git checkout 22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d
+
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+
+cp config.cli-compare.example.yaml config.cli-compare.yaml
+</code></pre>
+<p>In the copied <a href="https://github.com/aws-samples/sample-agent-cost-bench/blob/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/config.cli-compare.example.yaml">runner configuration</a>, keep the three runners and set their executable paths, provider settings, pricing, and model IDs:</p>
+<pre><code class="language-text">Codex:       global.openai.gpt-6.2-sol
+Claude Code: global.anthropic.claude-opus-5-5
+Kiro:        amazon-ergo
+</code></pre>
+<p>Codex and Claude needed AWS credentials with access to those Bedrock models. Kiro used its own login. Preserve the templates’ structured output flags so the evaluator can read usage.</p>
+<p>Start with one inexpensive pilot. Confirm that it creates files, runs the tests, and reports cost. My pilots caught CLI compatibility issues before the scored runs.</p>
+<p>The templates allow unattended commands, so use a disposable development environment with access limited to the task.</p>
+<h2 id="5.-select-tasks-and-repeat" tabindex="-1">5. Select tasks and repeat</h2>
+<p>I chose three bundled tasks. Each link includes the original prompt and verification tests:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>What the assistant builds</th>
+<th style="text-align:right">Verification tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/log-analyzer-cli">log-analyzer-cli</a></td>
+<td>A Python CLI that parses logs and returns a JSON summary</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/rest-api">rest-api</a></td>
+<td>A <a href="https://fastapi.tiangolo.com/">FastAPI</a> Todo service with CRUD operations</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d/tasks/vibe/multitenant-rbac-api">multitenant-rbac-api</a></td>
+<td>A document API with tenants, roles, pagination, rate limits, and audit logs</td>
+<td style="text-align:right">30</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three build applications from scratch. They do not test changes to an existing customer codebase.</p>
+<p>Add the task selection to your runner configuration:</p>
+<pre><code class="language-yaml">task_ids:
+  - log-analyzer-cli
+  - rest-api
+  - multitenant-rbac-api
+concurrency: 1
+repeats: 3
+transient_retries: 0
+</code></pre>
+<p>Give the pilot and comparison different <code>workspace_base</code> and <code>output_dir</code> paths to preserve both.</p>
+<p>Then validate and run:</p>
+<pre><code class="language-bash">agent-cost-bench cli-compare validate config.cli-compare.yaml
+agent-cost-bench cli-compare run config.cli-compare.yaml
+</code></pre>
+<p><strong>Three tasks × three setups × three repetitions = 27 scored runs.</strong> The repository’s <a href="https://docs.pytest.org/">pytest</a> checks supplied the scores. No model judge was used.</p>
+<h2 id="6.-what-i-learned-from-the-tests" tabindex="-1">6. What I learned from the tests</h2>
+<p>The Claude failure shows why I read the tests behind the score.</p>
+<p>Its user-list endpoint returned <code>{&quot;users&quot;: [...], &quot;count&quot;: ...}</code>. The test expected a plain JSON list, but the prompt had not specified the response shape.</p>
+<p>I kept the 29/30 score. The failure reflects an ambiguous API contract; it does not demonstrate broken authorization.</p>
+<p>The tenant task also accepts a 75% score. For a customer application, a tenant-isolation failure should block acceptance regardless of the aggregate score.</p>
+<p>Coverage matters too. The rate-limit test checked for a header, without verifying HTTP 429 responses when the limit was exceeded.</p>
+<p>The setups were not fully normalized: Codex used high reasoning effort, Claude used the task’s effort setting, and Ergo’s pilot reported effort control as unavailable. Regions and user settings differed, and execution order was fixed.</p>
+<p>These results support a small comparison under those conditions. They do not establish a general winner.</p>
+<h2 id="7.-how-i-would-use-this-with-a-customer" tabindex="-1">7. How I would use this with a customer</h2>
+<p>Use the bundled tasks to check the evaluation pipeline. Then bring tasks from the customer’s repositories: a bug fix, a feature spanning several files, a dependency upgrade, and a change that must preserve existing behavior.</p>
+<p>Agree on three things before running:</p>
+<p>→ <strong>Acceptance:</strong> regression tests, task-specific checks, and security requirements that must pass.</p>
+<p>→ <strong>Environment:</strong> starting commit, instructions, tools, dependencies, and network access.</p>
+<p>→ <strong>Measurement:</strong> completion, cost across all attempts, elapsed time, and human review or repair before merging.</p>
+<p>Start with a controlled baseline, then evaluate each setup with the skills and integrations the team intends to use.</p>
+<p>My recommendation: inspect the failures and generated code before choosing a tool. Expand the workload until it represents the work your developers actually do.</p>
+<h2 id="resources" tabindex="-1">Resources</h2>
+<ul>
+<li><a href="https://github.com/aws-samples/sample-agent-cost-bench/tree/22ee6ed9f2a8b287e7201110ebaa16d3abfccc3d">Benchmark repository at the tested commit</a></li>
+<li><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI documentation</a></li>
+<li><a href="https://code.claude.com/docs/en/overview">Claude Code documentation</a></li>
+<li><a href="https://kiro.dev/docs/cli/">Kiro CLI documentation</a></li>
+<li><a href="https://kiro.dev/docs/models/available-models/#amazon-ergo">Amazon Ergo in Kiro</a></li>
+<li><a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock pricing</a> and <a href="https://kiro.dev/pricing/">Kiro pricing</a></li>
+</ul>
+</div>
+  <aside class="article-end">
+    <p>Thanks for reading.</p>
+    <p>Find more <a href="/writing/">writing</a>, explore my <a href="/projects/">work</a>, or <a href="https://www.linkedin.com/in/ekhiyami/">connect on LinkedIn</a>.</p>
+  </aside>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <p>I’m a Solutions Architect at AWS. I build, write, and share what I learn about AI, cloud architecture, and growing in tech.</p>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/ekhiyami/">LinkedIn</a>
+        <a href="https://github.com/ekhiyami">GitHub</a>
+        <a href="mailto:ekhiyami@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <small>© Ebrahim Khiyami 2026</small>
+    </div>
+    <p class="footer-note">Personal views. Always learning.</p>
+  </footer>
+</body>
+</html>
