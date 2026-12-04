@@ -27,6 +27,12 @@
     if (!data) return;
     if (data.error) {
       clearTimeout(timeout);
+      // Giscus creates a discussion only after its first comment or reaction.
+      if (typeof data.error === "string" && data.error.includes("Discussion not found")) {
+        ready = true;
+        status.hidden = true;
+        return;
+      }
       status.hidden = false;
       status.textContent = "Comments are unavailable right now. You can use the GitHub link below.";
       return;
