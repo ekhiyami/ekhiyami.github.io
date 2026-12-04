@@ -148,6 +148,49 @@ nav a:hover{color:var(--muted)}
 .prose .primary-link{display:inline-block;background:var(--mark);color:var(--mark-text);font-family:var(--sans);font-weight:700;text-decoration:none;padding:9px 17px}
 .article-end{border-top:1px solid var(--rule);margin-top:45px;padding-top:25px;color:var(--muted);font-size:17px}
 .article-end p:first-child{font-weight:700;color:var(--text);margin-bottom:7px}
+.comments-section{margin-top:48px;padding-top:12px}
+.comments-section .section-heading{align-items:center}
+.comments-section .section-heading h2{font-size:26px}
+.comments-intro{font-family:var(--serif);font-size:17px;line-height:1.7;margin-top:17px;color:var(--muted)}
+.comments-signin-note,.comments-fallback,.comments-status{font-size:14px;color:var(--muted);line-height:1.6;margin-top:12px}
+.giscus{margin-top:24px;min-height:160px}
+.comments-preview-label{font-size:12px;font-weight:700;white-space:nowrap;background:var(--mark);color:var(--mark-text);padding:3px 8px}
+.comments-preview-note{margin:22px 0;padding:15px 18px;border-left:3px solid var(--mark);background:var(--raised);font-size:14px;line-height:1.6;color:var(--muted)}
+.comments-preview-note strong{color:var(--text)}
+.comments-preview-note p+p{margin-top:7px}
+.comment-composer{border:1px solid var(--rule);padding:19px;border-radius:3px}
+.comment-composer label,.comment-reply-form label{display:block;font-size:16px;font-weight:700;margin-bottom:10px}
+.comments-section textarea{display:block;width:100%;min-height:104px;resize:vertical;border:1px solid var(--rule);border-radius:2px;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);padding:12px}
+.comments-section textarea::placeholder{color:var(--muted)}
+.comment-composer-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px}
+.comment-composer-footer span{font-size:12px;color:var(--muted)}
+.comment-submit{border:1px solid transparent;border-radius:2px;background:var(--mark);color:var(--mark-text);padding:8px 14px;font:700 14px/1.5 var(--sans);cursor:pointer;min-height:40px}
+.comment-submit:hover{border-color:var(--text)}
+.comments-demo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:24px 0 12px;font-size:14px;font-weight:700}
+.comment-text-button{border:0;background:none;color:var(--muted);padding:7px 3px;font:14px/1.5 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
+.comment-text-button:hover,.comment-text-button[aria-pressed="true"]{color:var(--text)}
+.comment-text-button[aria-pressed="true"]{background:var(--raised)}
+.comments-empty{font-size:15px;color:var(--muted);padding:20px 0}
+.comment-card{padding:22px 0;border-top:1px solid var(--rule)}
+.comment-byline{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:14px}
+.comment-avatar{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--raised);color:var(--text);font-size:12px;font-weight:700}
+.comment-byline time,.comment-local-tag{color:var(--muted);font-size:12px}
+.comment-byline time{margin-left:auto}
+.comment-body{font-size:16px;line-height:1.7;margin:12px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.comment-actions{display:flex;gap:20px}
+.comment-replies:empty{display:none}
+.comment-replies{border-left:2px solid var(--rule);padding-left:20px;margin:14px 0 0 15px}
+.comment-reply+.comment-reply{margin-top:20px}
+.comment-reply-form{margin-top:14px;padding:16px;background:var(--raised)}
+.comment-reply-form .comment-submit{margin-top:10px}
+@media(max-width:600px){
+  .comments-section .section-heading h2{font-size:23px}
+  .comments-section .section-heading{gap:8px}
+  .comment-composer{padding:14px}
+  .comment-byline time{flex-basis:100%;margin-left:39px}
+  .comment-replies{padding-left:12px;margin-left:7px}
+}
+@media print{.comments-section{display:none}}
 .search-form label{display:block;font-size:15px;font-weight:700;margin-bottom:8px}
 .search-field{display:flex;border:1.5px solid var(--text)}
 .search-field input{background:var(--bg);color:var(--text);border:0;width:100%;padding:15px;font-size:18px;min-width:0}
